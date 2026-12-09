@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mita – Download</title>
+<meta name="description" content="মিতা (Mita) – আপনার নিজের বাংলা ভয়েস সহকারী। / Your own Bangla voice assistant.">
+<meta name="theme-color" content="#050816">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050816; --bg2:#0b1030;
+    --cyan:#22d3ee; --violet:#8b5cf6; --pink:#f472b6; --gold:#f5c76a;
+    --text:#eef2ff; --muted:#9aa3c7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Hind Siliguri","Inter",system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 500px at 50% 38%, rgba(99,102,241,.22), transparent 60%),
+      radial-gradient(700px 400px at 50% 100%, rgba(236,72,153,.18), transparent 65%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh; overflow-x:hidden;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:22px 20px 40px;min-height:100vh;display:flex;flex-direction:column}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;font-family:"Inter",sans-serif;font-weight:800;font-size:22px}
+  .dot{width:36px;height:36px;border-radius:50%;
+    background:radial-gradient(circle at 30% 28%,#bff6ff,var(--cyan) 35%,var(--violet) 80%);
+    box-shadow:0 0 18px rgba(34,211,238,.55)}
+  .lang{display:flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+  .lang button{border:0;background:transparent;color:var(--muted);font:600 16px "Hind Siliguri","Inter",sans-serif;
+    padding:10px 20px;border-radius:999px;cursor:pointer;transition:.2s}
+  .lang button.on{color:#fff;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 4px 18px rgba(99,102,241,.45)}
+
+  /* orb */
+  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:8px}
+  .orb-wrap{position:relative;width:min(70vw,300px);aspect-ratio:1;display:grid;place-items:center;margin:10px 0 26px}
+  .ring{position:absolute;border-radius:50%;border:1.5px solid rgba(34,211,238,.28)}
+  .r1{inset:-14%;border-color:rgba(139,92,246,.22);animation:pulse 4.5s ease-in-out infinite}
+  .r2{inset:-2%;border-color:rgba(34,211,238,.45);animation:pulse 4.5s ease-in-out .6s infinite}
+  .orb{width:76%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 32% 26%,#d9fbff 0,#5eead4 12%,var(--cyan) 30%,#6366f1 62%,#6d28d9 100%);
+    box-shadow:0 0 60px rgba(34,211,238,.45),0 0 120px rgba(139,92,246,.35), inset -14px -18px 40px rgba(76,29,149,.55);
+    animation:float 5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.045);opacity:.5}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .beta{padding:9px 26px;border-radius:999px;border:1.5px solid rgba(245,199,106,.55);
+    background:rgba(245,199,106,.08);color:var(--gold);font:700 18px "Inter",sans-serif;letter-spacing:.08em}
+  h1{font:800 clamp(44px,13vw,64px)/1.1 "Inter",sans-serif;margin:18px 0 14px;
+    background:linear-gradient(90deg,#38bdf8,#818cf8 45%,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{font-size:clamp(20px,5.4vw,25px);line-height:1.75;color:#c7cdf0;max-width:30ch}
+  .tag b{font-weight:600;color:#fff}
+
+  /* button */
+  .dl{margin-top:34px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;
+    padding:22px 18px;border-radius:26px;text-decoration:none;color:#fff;
+    font:800 clamp(24px,6.6vw,30px) "Inter",sans-serif;
+    background:linear-gradient(90deg,#22d3ee,#8b5cf6 55%,#f472b6);
+    box-shadow:0 14px 40px rgba(139,92,246,.45);transition:transform .15s, box-shadow .15s}
+  .dl:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(139,92,246,.6)}
+  .dl:active{transform:scale(.98)}
+  .dl svg{width:26px;height:26px}
+  .meta{margin-top:16px;color:var(--muted);font:500 clamp(15px,4.2vw,18px) "Inter","Hind Siliguri",sans-serif}
+  .hint{margin-top:22px;font-size:15px;line-height:1.7;color:var(--muted);max-width:42ch}
+  footer{margin-top:28px;text-align:center;font-size:13px;color:#6b7399}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot"></span><span data-bn="মিতা" data-en="Mita"></span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="bn" class="on" type="button">বাংলা</button>
+      <button id="en" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="orb-wrap" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="orb"></div>
+    </div>
+
+    <span class="beta">BETA</span>
+    <h1 data-bn="মিতা" data-en="Mita"></h1>
+    <p class="tag" data-bn="আপনার নিজের বাংলা ভয়েস সহকারী।<br>কথা বলুন, <b>মিতা</b> আপনার ফোন চালাবে।"
+                   data-en="Your own Bangla voice assistant.<br>Just talk, and <b>Mita</b> runs your phone."></p>
+
+    <!-- ⬇ APK ফাইলের নাম/লিংক এখানে বদলান (নিচে নির্দেশনা দেখুন) -->
+    <a id="apk" class="dl" href="Mita.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+      <span>Download APK</span>
+    </a>
+    <p class="meta">Android 9+ · Free · Made in Bangladesh 🇧🇩</p>
+    <p class="hint" data-bn="ডাউনলোড শেষে ফাইলটি খুলে “অজানা উৎস থেকে ইনস্টল” অনুমতি দিন।"
+                    data-en="After downloading, open the file and allow “Install from unknown sources”."></p>
+  </main>
+
+  <footer>© Mita</footer>
+</div>
+
+<script>
+  var KEY = "mita_lang";
+  function setLang(l){
+    document.documentElement.lang = l === "en" ? "en" : "bn";
+    document.getElementById("bn").classList.toggle("on", l !== "en");
+    document.getElementById("en").classList.toggle("on", l === "en");
+    document.querySelectorAll("[data-bn]").forEach(function(el){
+      el.innerHTML = el.getAttribute(l === "en" ? "data-en" : "data-bn");
+    });
+    try { localStorage.setItem(KEY, l); } catch(e) {}
+  }
+  document.getElementById("bn").onclick = function(){ setLang("bn"); };
+  document.getElementById("en").onclick = function(){ setLang("en"); };
+  var saved = "bn";
+  try { saved = localStorage.getItem(KEY) || "bn"; } catch(e) {}
+  setLang(saved);
+</script>
+</body>
+</html>
