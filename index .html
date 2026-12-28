@@ -83,6 +83,11 @@
   :lang(bn) .features li::before{content:counter(item,bengali);font-family:"Hind Siliguri",sans-serif;font-size:15px}
   .features .note{margin-top:14px;font-size:14px;line-height:1.6;color:var(--muted)}
 
+  .part{display:inline-block;margin-bottom:8px;padding:7px 18px;border-radius:999px;font-weight:700;font-size:16px;color:#fff;
+    background:linear-gradient(90deg,#1765d1,#9723da)}
+  .features.p2{margin-top:18px;border-color:rgba(232,56,240,.35)}
+  .features.p2 .part{background:linear-gradient(90deg,#9723da,#e838f0)}
+
   /* social buttons */
   .follow{margin-top:26px;text-align:center}
   .follow h3{font:600 16px "Hind Siliguri","Inter",sans-serif;color:var(--muted);margin-bottom:14px}
@@ -99,6 +104,22 @@
   .fb i{background:linear-gradient(135deg,#1765d1,#3f1fc7)}
   .tt i{background:linear-gradient(135deg,#9723da,#e838f0)}
   footer{margin-top:28px;text-align:center;font-size:13px;color:#6b7399}
+  .demo{margin-top:14px;width:100%;padding:17px;border-radius:22px;border:1.5px solid #26d4ee;background:rgba(38,212,238,.1);color:#fff;font:700 21px "Hind Siliguri","Inter",sans-serif;cursor:pointer}
+  .features li{cursor:pointer}
+  .features li::after{content:"▶";margin-left:auto;font-size:11px;color:#26d4ee;align-self:center}
+  .dm{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+  .dm[hidden]{display:none}
+  .dbox{position:relative;width:100%;max-width:420px;max-height:92vh;overflow:auto;background:#0b1430;border:1px solid rgba(38,212,238,.4);border-radius:26px;padding:20px}
+  .dbox h3{font-size:18px;margin:12px 30px 12px 0;line-height:1.5}
+  #dx{position:absolute;top:8px;right:12px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}
+  .dnote{font-size:13px;color:var(--muted);margin-right:30px}
+  #cv{width:100%;display:block;border-radius:18px;margin-bottom:12px;background:#050b1c}
+  .chat{min-height:120px;display:flex;flex-direction:column;gap:12px}
+  .bub{max-width:85%;padding:12px 16px;border-radius:18px;font-size:17px;line-height:1.6}
+  .bub.me{align-self:flex-end;background:#1765d1}
+  .bub.mi{align-self:flex-start;background:linear-gradient(135deg,#3f1fc7,#9723da)}
+  .dnav{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+  .dnav button{width:64px;height:46px;border-radius:14px;border:0;color:#fff;font-size:28px;background:rgba(255,255,255,.12);cursor:pointer}
 </style>
 </head>
 <body>
@@ -122,10 +143,11 @@
                    data-en="Your own Bangla voice assistant.<br>Just talk, and <b>Mita</b> runs your phone."></p>
 
     <!-- ⬇ APK ফাইলের নাম/লিংক এখানে বদলান (নিচে নির্দেশনা দেখুন) -->
-    <a id="apk" class="dl" href="Mita.apk" download>
+    <a id="apk" class="dl" href="Mita.apk" download="Mita.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
       <span>Download APK</span>
     </a>
+    <button id="demoBtn" class="demo" type="button" data-bn="▶ ডেমো দেখুন" data-en="▶ Watch demo"></button>
     <p class="meta">Android 9+ · Free · Made in Bangladesh 🇧🇩</p>
     <p class="hint" data-bn="ডাউনলোড শেষে ফাইলটি খুলে “অজানা উৎস থেকে ইনস্টল” অনুমতি দিন।"
                     data-en="After downloading, open the file and allow “Install from unknown sources”."></p>
@@ -134,6 +156,7 @@
 
   <section class="features" aria-labelledby="ft">
     <h2 id="ft" data-bn="মিতা যা যা করতে পারে" data-en="What Mita can do"></h2>
+    <span class="part" data-bn="পার্ট ১ · কথা ও ফোন" data-en="Part 1 · Talk and phone"></span>
     <ol>
       <li data-bn="বাংলায় সরাসরি কথা বলা (Live Talk) — কথা শেষ হলেই সাথে সাথে উত্তর" data-en="Talk in Bangla in real time (Live Talk) — it replies the moment you finish"></li>
       <li data-bn="যেকোনো প্রশ্নের উত্তর, চ্যাট আর অনুবাদ" data-en="Answer any question, chat and translate"></li>
@@ -158,32 +181,54 @@
       <li data-bn="মিতা কথা বলার মাঝখানে আপনি থামিয়ে দিতে পারেন" data-en="You can interrupt Mita while she is speaking"></li>
       <li data-bn="কথা বলার গতি বাছা — ধীর, স্বাভাবিক, দ্রুত" data-en="Choose speech speed — slow, normal or fast"></li>
       <li data-bn="কণ্ঠ ও স্বভাব বাছা — মেয়ে/ছেলে কণ্ঠ, বন্ধুর মতো, ছোট উত্তর বা ভদ্র ভঙ্গি" data-en="Choose voice and personality — female/male voice, friendly, short or formal"></li>
+    </ol>
+  </section>
+
+
+  <section class="features p2">
+    <span class="part" data-bn="পার্ট ২ · ছবি, ভিডিও ও আরও" data-en="Part 2 · Photo, video and more"></span>
+    <ol style="counter-reset:item 23">
       <li data-bn="AI দিয়ে ছবি এডিট করা *" data-en="Edit photos with AI *"></li>
       <li data-bn="ছবি বা লেখা থেকে ইমোশন কার্টুন বানানো *" data-en="Make emotion cartoons from a photo or text *"></li>
       <li data-bn="ভিডিও কাটা (দুই সময়ের মাঝখানে ট্রিম) *" data-en="Trim videos between two times *"></li>
       <li data-bn="কথা বলেই টেলিগ্রাম বট বানানো (শুধু অ্যাডমিন)" data-en="Create Telegram bots just by talking (admin only)"></li>
+      <li data-bn="ভিডিও জোড়া, গান ও লেখা যোগ, গতি বদল *" data-en="Join videos, add music and text, change speed *"></li>
+      <li data-bn="ছবি দেখে AI দিয়ে ক্যাপশন লেখা *" data-en="AI captions from your photo *"></li>
+      <li data-bn="Facebook, YouTube, TikTok-এ পোস্ট (আগে আপনার সম্মতি) *" data-en="Post to Facebook, YouTube, TikTok after you confirm *"></li>
+      <li data-bn="স্ক্রিন রেকর্ড করা *" data-en="Record the screen *"></li>
+      <li data-bn="গেম ও কোড বানানো *" data-en="Make games and code *"></li>
+      <li data-bn="অনলাইন দোকান — পণ্য ও অর্ডার" data-en="Online shop with products and orders"></li>
     </ol>
     <p class="note" data-bn="* চিহ্নিত ফিচার অ্যাডমিন চালু করলে পাওয়া যায়।" data-en="* Features marked with an asterisk are available when the admin turns them on."></p>
   </section>
 
-
   <section class="follow">
     <h3 data-bn="আমাদের সাথে থাকুন" data-en="Stay with us"></h3>
     <div class="socials">
-      <a class="soc tg" id="lnk-tg" href="https://t.me/" target="_blank" rel="noopener">
+      <a class="soc tg" id="lnk-tg" href="https://t.me/AmarMitajoynal" target="_blank" rel="noopener">
         <i><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.6 3.4 2.9 10.6c-1 .4-1 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.5.2 1.7-.8L23 4.7c.3-1.2-.5-1.7-1.4-1.3zM9 13.1l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2z"/></svg></i>
         <span>Telegram<small data-bn="আপডেট ও সাপোর্ট" data-en="Updates and support"></small></span><span class="go">›</span>
       </a>
-      <a class="soc fb" id="lnk-fb" href="https://facebook.com/" target="_blank" rel="noopener">
+      <a class="soc fb" id="lnk-fb" href="https://www.facebook.com/share/1CpTpoePMx/" target="_blank" rel="noopener">
         <i>f</i>
         <span>Facebook<small data-bn="আমাদের পেজ" data-en="Our page"></small></span><span class="go">›</span>
       </a>
-      <a class="soc tt" id="lnk-tt" href="https://tiktok.com/" target="_blank" rel="noopener">
+      <a class="soc tt" id="lnk-tt" href="https://www.tiktok.com/@amar.mita2027" target="_blank" rel="noopener">
         <i>♪</i>
         <span>TikTok<small data-bn="ছোট ভিডিও" data-en="Short videos"></small></span><span class="go">›</span>
       </a>
     </div>
   </section>
+
+  <div id="dm" class="dm" hidden role="dialog" aria-modal="true"><div class="dbox">
+    <button id="dx" type="button" aria-label="Close">×</button>
+    <p class="dnote" data-bn="নমুনা ডেমো — এটা আসল অ্যাপ নয়, ফোনে কিছু ঘটবে না।" data-en="Sample demo — not the real app; nothing happens on your phone."></p>
+    <h3 id="dt"></h3>
+    <canvas id="cv" width="360" height="300"></canvas>
+    <div class="chat" aria-live="polite"><div id="du" class="bub me"></div><div id="da" class="bub mi"></div></div>
+    <div class="dnav"><button id="dp" type="button">‹</button><span id="dc"></span><button id="dn" type="button">›</button></div>
+    <p class="dnote" data-bn="কাজের তালিকায় যেকোনো লাইনে চাপলেও তার ডেমো দেখা যাবে।" data-en="You can also tap any item in the list to see its demo."></p>
+  </div></div>
 
   <footer>© Mita</footer>
 </div>
@@ -229,6 +274,99 @@
       .then(function(r){ return r.json(); })
       .then(function(c){ if (c) applySocial(c); })
       .catch(function(){});
+  }
+  var DEMO = [["মিতা, কেমন আছো?", "ভালো আছি! তুমি কেমন আছো?", "Mita, how are you?", "I'm good! How are you?"], ["ইংরেজিতে \"ধন্যবাদ\" কী?", "Thank you।", "What is \"dhonnobad\" in English?", "Thank you."], ["আজকের নতুন খবর কী?", "ইন্টারনেটে খুঁজে প্রধান খবরগুলো বলছি।", "What's new today?", "Searching the web for the top news."], ["ফেসবুক খোলো", "ফেসবুক খুলছি।", "Open Facebook", "Opening Facebook."], ["রহিমকে কল দাও", "রহিমকে কল করব? হ্যাঁ বলুন।", "Call Rahim", "Call Rahim? Say yes."], ["রহিমকে লেখো, আমি আসছি", "\"আমি আসছি\" পাঠাব? হ্যাঁ বলুন।", "Text Rahim: I'm coming", "Send \"I'm coming\"? Say yes."], ["সকাল ৭টায় অ্যালার্ম দাও", "সকাল ৭টার অ্যালার্ম দিলাম।", "Set an alarm for 7 am", "Alarm set for 7 am."], ["১০ মিনিট পরে মনে করিয়ে দাও", "ঠিক আছে, ১০ মিনিট পরে ডাকব।", "Remind me in 10 minutes", "Sure, in 10 minutes."], ["গুগলে ঢাকার আবহাওয়া খোঁজো", "গুগলে খুঁজছি।", "Google Dhaka weather", "Searching Google."], ["ইউটিউবে রান্নার ভিডিও চালাও", "ইউটিউবে খুঁজে চালাচ্ছি।", "Play a cooking video on YouTube", "Finding it on YouTube."], ["একটা গান চালাও", "গান চালাচ্ছি।", "Play a song", "Playing music."], ["ক্যামেরায় কী দেখছ?", "টেবিলের উপর একটা লাল কাপ দেখছি।", "What do you see?", "A red cup on the table."], ["নোটিফিকেশন খোলো", "নোটিফিকেশন খুলছি।", "Open notifications", "Opening notifications."], ["ওয়াইফাই সেটিংস খোলো", "ওয়াইফাই সেটিংস খুলছি।", "Open Wi-Fi settings", "Opening Wi-Fi settings."], ["নিচে স্ক্রল করো", "স্ক্রল করছি।", "Scroll down", "Scrolling."], ["অটো স্ক্রল চালু করো", "চালু করলাম। থামাতে বলুন \"থামো\"।", "Start auto-scroll", "Started. Say \"stop\" to end."], ["ভাসমান বাটন বন্ধ করো", "বাটন বন্ধ করলাম।", "Hide the floating button", "Button hidden."], ["Hey মিতা", "জি, বলুন!", "Hey Mita", "Yes, tell me!"], ["(কিবোর্ডে বললেন) আমি পরে ফোন দেব", "লিখলাম: আমি পরে ফোন দেব", "(speaking) I'll call later", "Typed: I'll call later"], ["(টিভিতে কেউ কথা বলছে)", "(চুপ থাকি, শুধু আপনার কণ্ঠে সাড়া দিই)", "(someone talks on TV)", "(stays quiet; answers only your voice)"], ["থামো", "আচ্ছা, থামলাম।", "Stop", "Okay, stopped."], ["একটু ধীরে কথা বলো", "আচ্ছা, ধীরে বলছি।", "Speak slower", "Sure, slower now."], ["বন্ধুর মতো কথা বলো", "আরে, অবশ্যই! বলো কী খবর?", "Talk like a friend", "Sure! What's up?"], ["এই ছবির পেছনটা নীল করে দাও", "ছবির ব্যাকগ্রাউন্ড বদলাচ্ছি।", "Make the background blue", "Changing the background."], ["আমার ছবি থেকে হাসিখুশি কার্টুন বানাও", "কার্টুন বানাচ্ছি।", "Make a happy cartoon of me", "Creating your cartoon."], ["ভিডিওর ৫ থেকে ২০ সেকেন্ড রাখো", "কেটে দিচ্ছি।", "Keep seconds 5 to 20", "Trimming."], ["একটা টেলিগ্রাম বট বানাও (অ্যাডমিন)", "বটের টোকেনটা দিন।", "Make a Telegram bot (admin)", "Send me the bot token."], ["দুটো ভিডিও জোড়া দিয়ে গান বসাও", "জোড়া দিয়ে গান বসাচ্ছি।", "Join two videos and add music", "Joining and adding music."], ["এই ছবির ক্যাপশন লেখো", "\"বিকেলের সোনালি আলো\" #প্রকৃতি", "Write a caption", "\"Golden evening light\" #nature"], ["এই ভিডিও ফেসবুকে পোস্ট করো", "ক্যাপশন দেখুন। পোস্ট করব?", "Post this to Facebook", "Check the caption. Post it?"], ["স্ক্রিন রেকর্ড শুরু করো", "অনুমতি দিলেই রেকর্ড শুরু হবে।", "Record my screen", "It starts once you allow it."], ["একটা সাপের গেম বানাও", "গেম বানাচ্ছি।", "Make a snake game", "Building the game."], ["দোকানের অর্ডার দেখাও", "অর্ডার তালিকা খুলছি।", "Show shop orders", "Opening the orders list."]];
+  var cur = 0, timer, items = document.querySelectorAll(".features li");
+  function $(i){ return document.getElementById(i); }
+  function show(n){
+    cur = (n + DEMO.length) % DEMO.length;
+    var en = document.documentElement.lang === "en", d = DEMO[cur], o = en ? 2 : 0;
+    $("dt").textContent = items[cur].textContent.replace(/\s*\*$/, "");
+    $("du").textContent = d[o]; $("da").textContent = "…";
+    $("dc").textContent = (cur + 1) + " / " + DEMO.length;
+    clearTimeout(timer); timer = setTimeout(function(){ $("da").textContent = d[o + 1]; }, 700);
+    $("dm").hidden = false;
+    play(SC[cur]);
+  }
+  $("demoBtn").onclick = function(){ show(0); };
+  $("dn").onclick = function(){ show(cur + 1); };
+  $("dp").onclick = function(){ show(cur - 1); };
+  $("dx").onclick = function(){ $("dm").hidden = true; cancelAnimationFrame(raf); };
+  $("dm").onclick = function(e){ if (e.target === this) { this.hidden = true; cancelAnimationFrame(raf); } };
+  items.forEach(function(el, i){ el.onclick = function(){ show(i); }; });
+  /* ===== অ্যানিমেটেড দৃশ্য (আঁকা নমুনা) ===== */
+  var SC = "chat,translate,news,app,call,sms,alarm,remind,search,video,music,camera,notif,settings,scroll,shorts,bubble,wake,keyboard,voice,interrupt,speed,persona,bg,cartoon,trim,bot,join,caption,post,record,game,shop".split(",");
+  var cv = document.getElementById("cv"), g = cv.getContext("2d"), raf, t0;
+  function play(k){ cancelAnimationFrame(raf); t0 = performance.now();
+    (function f(now){ var t = Math.max(0, now - t0) / 1000 % 5; g.clearRect(0,0,360,300); box(0,0,360,300,0,"#070f26"); scene(k, t); raf = requestAnimationFrame(f); })(t0); }
+  function box(x,y,w,h,r,c){ g.fillStyle=c; g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,r); else g.rect(x,y,w,h); g.fill(); }
+  function dot(x,y,r,c){ g.fillStyle=c; g.beginPath(); g.arc(x,y,Math.max(0,r),0,7); g.fill(); }
+  function txt(s,x,y,z,c,a){ g.fillStyle=c||"#fff"; g.font="600 "+(z||16)+"px 'Hind Siliguri',sans-serif"; g.textAlign=a||"center"; g.fillText(s,x,y); }
+  function ease(v){ v=Math.min(1,Math.max(0,v)); return v*v*(3-2*v); }
+  function L(b,e){ return document.documentElement.lang==="en"?e:b; }
+  function phone(title){ box(90,8,180,284,26,"#1d2b52"); box(97,15,166,270,20,"#0b1330"); txt(title,180,40,15,"#8fdcff"); }
+  function wave(x,y,t,a){ for(var i=0;i<21;i++){ var h=6+a*Math.abs(Math.sin(t*7+i*.7))*(1-Math.abs(i-10)/12); box(x+i*9,y-h/2,5,h,3,i%2?"#9723da":"#26d4ee"); } }
+  function bot(x,y,t){ box(x-42,y-34,84,68,26,"#e9f4ff"); box(x-32,y-22,64,40,18,"#0b1330"); var h=(t%2<.15)?2:9; box(x-19,y-8,9,h,4,"#26d4ee"); box(x+10,y-8,9,h,4,"#26d4ee"); dot(x,y-44,6,"#e838f0"); }
+  function list(a,t,y){ a.forEach(function(s,i){ var k=ease(t*2-i*.7); if(!k) return; g.globalAlpha=k; box(108,y+i*42,144,34,10,"#1c2b5c"); txt(s,180,y+22+i*42,13); g.globalAlpha=1; }); }
+  function view(x,y,w,h,paint){ g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip(); paint(); g.restore(); }
+  /* একটি আঁকা "ছবি": mode 0 = ঘর, 1 = সমুদ্র */
+  function photo(x,y,w,h,mode,toon){ view(x,y,w,h,function(){
+    box(x,y,w,h,0,mode?"#58c5ff":"#8a8175");
+    if(mode){ dot(x+w*.82,y+h*.18,h*.09,"#ffe45c"); box(x,y+h*.55,w,h*.25,0,"#1677c9"); box(x,y+h*.78,w,h*.22,0,"#f2d492"); }
+    else { box(x+w*.08,y+h*.12,w*.24,h*.26,4,"#b9ad9b"); box(x,y+h*.76,w,h*.24,0,"#5f584f"); }
+    var cx=x+w/2, cy=y+h*.46, r=h*.17;
+    box(cx-r*1.5,cy+r*.9,r*3,h,r,toon?"#ff5c9a":"#2f6b52"); dot(cx,cy-r*.15,r*1.12,"#2a1a14"); dot(cx,cy+r*.1,r*.95,"#d99e76");
+    var e=toon?r*.27:r*.11; dot(cx-r*.38,cy,e,"#fff"); dot(cx+r*.38,cy,e,"#fff"); dot(cx-r*.38,cy,e*.6,"#1b1b1b"); dot(cx+r*.38,cy,e*.6,"#1b1b1b");
+    g.strokeStyle="#7a2f2f"; g.lineWidth=toon?4:2; g.beginPath(); g.arc(cx,cy+r*.35,r*(toon?.45:.3),.2,2.94); g.stroke();
+    if(toon){ dot(cx-r*.6,cy+r*.35,r*.14,"#ff8a80"); dot(cx+r*.6,cy+r*.35,r*.14,"#ff8a80"); }
+  }); }
+  function wipe(t,m2,toon){ var k=ease((t-.8)/2.4), w=320*k; photo(20,20,320,230,0,false);
+    view(20,20,w,230,function(){ photo(20,20,320,230,m2,toon); }); if(k>0&&k<1) box(20+w-2,20,4,230,0,"#fff");
+    txt(k<.5?L("আগে","Before"):L("পরে","After"),180,280,18,"#26d4ee"); }
+  /* চলমান ভিডিও দৃশ্য */
+  function clip(x,y,w,h,t,night){ view(x,y,w,h,function(){ box(x,y,w,h,0,night?"#241a55":"#7fd3ff"); dot(x+w*.8,y+h*.22,h*.1,night?"#eee":"#ffe45c");
+    box(x,y+h*.72,w,h*.28,0,night?"#14321f":"#3f9b4f"); var bx=x+((t*70)%(w+60))-30, by=y+h*.72-12-Math.abs(Math.sin(t*5))*h*.25; dot(bx,by,12,"#ff5c5c"); }); }
+  function bar(t,from,to){ box(30,232,300,28,6,"#2b3a6b"); box(30+300*from,232,300*(to-from),28,6,"#26d4ee55");
+    box(30+300*from-3,226,7,40,3,"#fff"); box(30+300*to-4,226,7,40,3,"#fff"); box(30+300*(from+(to-from)*((t%2.5)/2.5)),228,3,36,1,"#e838f0"); }
+  function scene(k,t){
+    var i, n;
+    if(k==="bg") return wipe(t,1,false);
+    if(k==="cartoon") return wipe(t,0,true);
+    if(k==="trim"){ var a=.25*ease(t-.5), b=1-.3*ease(t-1.5); clip(30,20,300,190,t,0); bar(t,a,b); return txt(L("৫–২০ সেকেন্ড রাখা হচ্ছে","Keeping 5–20 s"),180,288,15); }
+    if(k==="join"){ var j=ease((t-1)/1.5), gap=30*(1-j); clip(20,40,160-gap/2,130,t,0); clip(180+gap/2,40,160-gap/2,130,t,1);
+      if(j===1){ txt("♪ ♫ ♪",180+Math.sin(t*3)*20,205,26,"#e838f0"); txt(L("আমার দিন","My day"),180,110,26); } return bar(t,0,1); }
+    if(k==="caption"){ photo(60,14,240,200,1,false); var c=L("বিকেলের সোনালি আলো #প্রকৃতি","Golden evening light #nature"); box(20,228,320,50,14,"#1c2b5c"); return txt(c.slice(0,Math.floor(t*14)),180,259,17); }
+    if(k==="chat"||k==="translate"||k==="persona"||k==="voice"||k==="interrupt"||k==="speed"){
+      bot(180,100,t);
+      if(k==="translate"){ txt("ধন্যবাদ  →  "+(t>1.2?"Thank you":"…"),180,215,24,"#26d4ee"); return; }
+      if(k==="interrupt"&&t>2.5){ txt("✋",180,230,44); return txt(L("থেমে গেল","Stopped"),180,275,18); }
+      wave(87,210,k==="speed"&&t>2.5?t*.35:t,46);
+      if(k==="voice") txt(t<2.5?L("✔ আপনার কণ্ঠ","✔ Your voice"):L("✖ অন্য কণ্ঠ, উপেক্ষা","✖ Other voice, ignored"),180,270,18,t<2.5?"#5dff9b":"#ff7a7a");
+      if(k==="speed") txt(t<2.5?L("স্বাভাবিক","Normal"):L("ধীর","Slow"),180,270,18);
+      if(k==="persona") txt("😄 "+L("বন্ধুর মতো","Friendly"),180,270,18);
+      return; }
+    if(k==="camera"){ clip(20,20,320,240,t*.2,0); box(150,140,60,70,10,"#d63a3a"); g.strokeStyle="#5dff9b"; g.lineWidth=3; if(t>1){ g.strokeRect(140,130,82,90); box(120,98,130,26,8,"#000a"); txt(L("লাল কাপ","Red cup"),185,117,15,"#5dff9b"); } return txt("● LIVE",60,46,14,"#ff4d4d"); }
+    phone("Mita");
+    if(k==="news") return list([L("আবহাওয়ার খবর","Weather news"),L("খেলার খবর","Sports news"),L("প্রযুক্তি খবর","Tech news")],t,60);
+    if(k==="app"){ for(i=0;i<9;i++) box(112+(i%3)*50,60+Math.floor(i/3)*50,36,36,9,["#1877f2","#e0413a","#25a55f"][i%3]);
+      if(t>1.5){ n=ease(t-1.5); box(180-83*n,150-135*n,166*n,270*n,20,"#1877f2"); txt("Facebook",180,150,24*n); } return; }
+    if(k==="call"){ dot(180,110,36+Math.abs(Math.sin(t*3))*8,"#25a55f55"); dot(180,110,34,"#25a55f"); txt("📞",180,121,30); txt(L("রহিম","Rahim"),180,185,22); return txt(t<2?L("কল করব?","Call?"):L("কল হচ্ছে…","Calling…"),180,215,15,"#8fa6c9"); }
+    if(k==="sms"){ box(120,70,130,40,14,"#1765d1"); txt(L("আমি আসছি","I'm coming").slice(0,Math.floor(t*8)),185,96,15); if(t>2.5) txt("✔ "+L("পাঠানো হয়েছে","Sent"),200,135,13,"#5dff9b"); return; }
+    if(k==="alarm"||k==="remind"){ var sh=t>2.5?Math.sin(t*40)*5:0; dot(180+sh,125,52,"#9723da"); txt("⏰",180+sh,143,50); return txt(k==="alarm"?L("সকাল ৭:০০","7:00 AM"):(t>2.5?L("সময় হয়েছে!","Time's up!"):L("১০ মিনিট পরে","In 10 minutes")),180,225,20); }
+    if(k==="search"){ box(108,56,144,32,16,"#fff"); txt("🔍 "+L("ঢাকার আবহাওয়া","Dhaka weather").slice(0,Math.floor(t*9)),180,77,13,"#111"); if(t>2) list([L("ফলাফল ১","Result 1"),L("ফলাফল ২","Result 2"),L("ফলাফল ৩","Result 3")],t-2,105); return; }
+    if(k==="video"){ clip(105,60,150,100,t,0); dot(180,110,t<1?18:0,"#000a"); txt(t<1?"▶":"",182,117,18); return list([L("রান্নার ভিডিও","Cooking video")],t,180); }
+    if(k==="music"){ dot(180,115,46,"#1c2b5c"); txt("♫",180,133,48,"#e838f0"); return wave(95,215,t,36); }
+    if(k==="notif") return list([L("নতুন মেসেজ","New message"),L("ব্যাটারি ২০%","Battery 20%"),L("রিমাইন্ডার","Reminder")],t,60);
+    if(k==="settings"){ list(["Wi-Fi","Bluetooth",L("সাউন্ড","Sound")],t,60); dot(235,77,9,t>2?"#5dff9b":"#667"); return; }
+    if(k==="scroll"||k==="shorts"){ var off=k==="shorts"?ease((t%2.5-1.7)/.7)*220:(t*40)%55; view(97,55,166,225,function(){ for(i=0;i<8;i++){ if(k==="shorts") clip(105,60+i*220-off-Math.floor(t/2.5)*0,150,205,t+i,i%2); else { box(108,60+i*55-off,144,45,10,"#1c2b5c"); box(116,70+i*55-off,100,8,4,"#8fa6c9"); } } }); return txt("👆",235,200-((t*40)%55),30); }
+    if(k==="bubble"){ var on=(t%5)<3; if(on){ dot(232,120+Math.sin(t*2)*30,22,"#9723da"); txt("M",232,126+Math.sin(t*2)*30,18); } return txt(on?L("বাটন চালু","Button on"):L("বাটন বন্ধ","Button off"),180,230,18); }
+    if(k==="wake"){ if(t<1.5){ txt("😴",180,140,50); return txt("“Hey Mita”",180,210,20,"#26d4ee"); } bot(180,130,t); return wave(87,220,t,30); }
+    if(k==="keyboard"){ box(108,65,144,60,10,"#fff"); txt(L("আমি পরে ফোন দেব","I'll call later").slice(0,Math.floor(t*7)),180,100,14,"#111"); for(i=0;i<24;i++) box(108+(i%8)*18,200+Math.floor(i/8)*24,15,20,4,"#2b3a6b"); return txt("🎤",180,175,30+Math.abs(Math.sin(t*5))*6); }
+    if(k==="bot"){ return list([L("বটের নাম দিন","Name the bot"),L("টোকেন দিন","Add token"),"✔ "+L("বট চালু","Bot running")],t,70); }
+    if(k==="post"){ photo(108,55,144,110,1,false); if(t<2.5){ box(130,190,100,36,18,"#1765d1"); txt(L("পোস্ট করব?","Post?"),180,213,14); } else { box(108,190,144*ease(t-2.5),12,6,"#5dff9b"); txt(t>3.5?"✔ "+L("পোস্ট হয়েছে","Posted"):L("আপলোড হচ্ছে…","Uploading…"),180,235,14); } return; }
+    if(k==="record"){ clip(108,55,144,170,t,0); dot(125,250,7,t%1<.6?"#ff4d4d":"#600"); return txt("REC 00:0"+Math.floor(t),190,256,16); }
+    if(k==="game"){ box(108,55,144,190,8,"#04140a"); for(i=0;i<7;i++){ var q=Math.floor(t*6)-i; box(112+((q%12)+12)%12*11,140,10,10,2,"#5dff9b"); } dot(212,100,6,"#ff4d4d"); return txt(L("স্কোর ","Score ")+Math.floor(t*2),180,268,15); }
+    if(k==="shop"){ return list([L("অর্ডার ১ · শাড়ি","Order 1 · Saree"),L("অর্ডার ২ · মধু","Order 2 · Honey"),L("অর্ডার ৩ · বই","Order 3 · Book")],t,65); }
   }
 </script>
 </body>
